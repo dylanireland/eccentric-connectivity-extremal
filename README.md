@@ -100,7 +100,8 @@ finds that this is so for n up to 8.
 
 1. J. Zhang, Z. Liu and B. Zhou, [On the maximal eccentric connectivity indices of
    graphs](https://doi.org/10.1007/s11766-014-3023-7), *Applied Mathematics - A Journal of Chinese
-   Universities* 29 (2014), 374-378. Only the abstract was available to the author.
+   Universities* 29 (2014), 374-378, free [on the site of the
+   journal](http://www.amjcu.zju.edu.cn/amjcub/2010-2019/201403/374-378.pdf).
 2. P. Hauweele, A. Hertz, H. Mélot, B. Ries and G. Devillez, [Maximum eccentric connectivity index for graphs
    with given diameter](https://arxiv.org/abs/1808.10203), *Discrete Applied Mathematics* 268 (2019), 102-111.
    Section 4.
