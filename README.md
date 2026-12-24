@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07360](https://hexagonmath.org/2612.07360).
 
 Which network with a given number of points and connections has the largest eccentric connectivity index? In
 2014 J. Zhang, Z. Liu and B. Zhou conjectured an answer [1], and in 2019 P. Hauweele, A. Hertz, H. Mélot,
