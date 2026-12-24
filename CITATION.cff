@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Maximum eccentric connectivity index of graphs with given order and size"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  The eccentric connectivity index of a connected graph is the sum of degree times eccentricity over all
+  vertices. Zhang, Liu and Zhou conjectured in 2014, and Hauweele, Hertz, Mélot, Ries and Devillez in 2019 in
+  a more precise form, which graphs with given numbers of vertices and edges have the largest index. This
+  repository has a paper that proves the conjecture in the form of 2019 and two programs that check it on
+  small graphs. Not peer reviewed. The programs are under the MIT License. The paper and the text are under
+  the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - eccentric connectivity index
+  - eccentricity
+  - diameter
+  - extremal graph theory

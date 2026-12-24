@@ -1,0 +1,525 @@
+% Maximum eccentric connectivity index of graphs with given order and size. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximum eccentric connectivity index of graphs with given order and size}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\miss}{\operatorname{miss}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Eccentric connectivity index for given order and size]{Maximum eccentric connectivity index of graphs with given order and size}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C35, 05C09, 05C12}
+\keywords{eccentric connectivity index, eccentricity, diameter, extremal graph}
+
+\begin{document}
+
+\begin{abstract}
+The eccentric connectivity index of a connected graph is the sum of $\deg(v)\operatorname{ecc}(v)$ over all
+vertices $v$, where $\operatorname{ecc}(v)$ is the largest distance from $v$ to a vertex. Let $E_{n,D,k}$ consist
+of a path $u_0u_1\cdots u_D$ and a complete graph on $n-D-1$ further vertices, all of them joined to $u_0$ and
+$u_1$ and $k$ of them also to $u_2$. For $n-1\le m\le\binom{n-1}2$ exactly one of these graphs with $D\ge3$ has $m$
+edges. Zhang, Liu and Zhou conjectured in 2014 that it has the largest index among all connected graphs with $n$
+vertices and $m$ edges. Hauweele, Hertz, M\'elot, Ries and Devillez stated the conjecture in 2019 in a more precise
+form, with a list of further extremal graphs for $m=\binom{n-1}2$. We prove it in this form. We also show that the
+extremal graph is unique for every $m<\binom{n-1}2$, while there are exactly $\lfloor n/2\rfloor-1$ extremal graphs
+for $m=\binom{n-1}2$. The proof is elementary. It writes the index of a graph with diameter $d$ as $2dm$ minus a
+loss and shows that a small loss forces many missing edges.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs in this paper are finite and simple. Let $G$ be a connected graph. The \emph{eccentricity} $\ecc(v)$ of a
+vertex $v$ is the largest distance from $v$ to a vertex of $G$, and the \emph{diameter} of $G$ is the largest
+eccentricity. The \emph{eccentric connectivity index} of $G$ is
+\[
+  \xi(G)=\sum_{v\in V(G)}\deg(v)\ecc(v).
+\]
+It was introduced in chemistry by Sharma, Goswami and Madan \cite{SGM}. We determine the largest index of a connected
+graph with given numbers of vertices and edges and all graphs that attain it.
+
+\subsection{The question}
+
+For $n\ge4$, $3\le D\le n-1$ and $0\le k\le n-D-1$ let $E_{n,D,k}$ be the graph that consists of a path
+$u_0u_1\cdots u_D$ and a complete graph on $n-D-1$ further vertices, each of which is joined to $u_0$ and $u_1$, while
+$k$ of them are also joined to $u_2$ (Figure~\ref{fig:graphs}, left). For $n-1\le m\le\binom{n-1}2$ exactly one of
+these graphs has $n$ vertices and $m$ edges. It is given by
+\begin{equation}\label{eq:Dk}
+  D=\biggl\lfloor\frac{2n+1-\sqrt{17+8(m-n)}}2\biggr\rfloor,\qquad k=m-\binom{n-D+1}2-D+1,
+\end{equation}
+and $D$ is the largest diameter of a connected graph with $n$ vertices and $m$ edges (Section~\ref{sec:edges}).
+
+Zhang, Liu and Zhou \cite{ZLZ} conjectured in 2014 that this graph has the largest eccentric connectivity index among
+all connected graphs with $n$ vertices and $m$ edges. Hauweele, Hertz, M\'elot, Ries and Devillez stated the
+conjecture in 2019 in a more precise form.
+
+\begin{conjecture}[{\cite[Section 4]{HHMRD}}]\label{conj:main}
+Let $n\ge4$ and $n-1\le m\le\binom{n-1}2$, and let $D$ and $k$ be as in \eqref{eq:Dk}. The largest eccentric
+connectivity index of a connected graph with $n$ vertices and $m$ edges is attained by $E_{n,D,k}$. Moreover:
+\begin{enumerate}
+\item If $D>3$, then no other graph attains it.
+\item If $D=3$ and $k=n-4$, that is $m=\binom{n-1}2$, then the only other graphs that attain it are the graphs
+$F_{n,i}$ with $1\le i\le n-5$. Here $F_{n,i}$ consists of a path $u_0u_1u_2u_3$ and a complete graph on $n-4$ further
+vertices, $i$ of which are joined to $u_0,u_1,u_2$ and the other $n-4-i$ to $u_1,u_2,u_3$.
+\end{enumerate}
+\end{conjecture}
+
+The arXiv version of \cite{HHMRD} has the range $1\le i\le n-3$ in (2). This must be a misprint, since there are only
+$n-4$ vertices to choose from and $F_{n,n-4}$ is $E_{n,3,n-4}$ itself. For $D=3$ and $k<n-4$ the conjecture does not say
+whether other graphs attain the maximum.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,dot/.style={circle,fill=black,inner sep=1.6pt}]
+  \node[dot,label=below:{$u_0$}] (u0) at (0,0) {};
+  \node[dot,label=below:{$u_1$}] (u1) at (1.2,0) {};
+  \node[dot,label=below:{$u_2$}] (u2) at (2.4,0) {};
+  \node[dot,label=below:{$u_3$}] (u3) at (3.6,0) {};
+  \node[dot,label=below:{$u_4$}] (u4) at (4.8,0) {};
+  \node[dot,label=below:{$u_5$}] (u5) at (6,0) {};
+  \node[dot] (a) at (-0.3,1.2) {};
+  \node[dot] (b) at (0.6,1.8) {};
+  \node[dot] (c) at (1.5,1.2) {};
+  \draw (u0)--(u1)--(u2)--(u3)--(u4)--(u5);
+  \draw (a)--(b)--(c)--(a);
+  \draw (a)--(u0) (a)--(u1) (b)--(u0) (b)--(u1) (c)--(u0) (c)--(u1) (c)--(u2);
+  \node[dot,label=below:{$u_0$}] (v0) at (8.4,0) {};
+  \node[dot,label=below:{$u_1$}] (v1) at (9.6,0) {};
+  \node[dot,label=below:{$u_2$}] (v2) at (10.8,0) {};
+  \node[dot,label=below:{$u_3$}] (v3) at (12,0) {};
+  \node[dot] (f) at (9,1.2) {};
+  \node[dot] (g) at (10.2,1.8) {};
+  \node[dot] (h) at (11.4,1.2) {};
+  \draw (v0)--(v1)--(v2)--(v3);
+  \draw (f)--(g)--(h)--(f);
+  \draw (f)--(v0) (f)--(v1) (f)--(v2) (g)--(v1) (g)--(v2) (g)--(v3) (h)--(v1) (h)--(v2) (h)--(v3);
+\end{tikzpicture}
+\caption{Left: $E_{9,5,1}$. Right: $F_{7,1}$, which has $7$ vertices, $15$ edges and the same index as
+$E_{7,3,3}$.}\label{fig:graphs}
+\end{figure}
+
+\subsection{What was known}
+
+Zhang, Liu and Zhou determined the graphs with the largest index for $n\le m\le n+4$ and stated their conjecture for
+$m\ge n+5$. We have seen only the abstract of \cite{ZLZ}, not the paper itself, and know the conjecture from later
+papers. As quoted in \cite[Conjecture 1]{PHOEG}, it says that $E_{n,D,k}$ is the only graph with the largest index
+whenever $D\ge3$. In this form it is false for $m=\binom{n-1}2$ and $n\ge6$, because of the graphs $F_{n,i}$. The
+example $F_{7,1}$ is given in \cite{PHOEG}.
+
+Tavakoli, Rahbarnia, Mirzavaziri and Ashrafi \cite{TRMA} announced a proof of the conjecture of 2014. The proof of
+their Theorem 2.2 consists of two sentences: no graph with $n$ vertices and $m$ edges has a larger diameter than
+$E_{n,D,k}$, and every vertex of high degree in $E_{n,D,k}$ has high eccentricity. Both observations are useful, and we
+start from them too. They do not settle the question, because the index of a competing graph is not estimated.
+Hauweele and others showed that Theorem 2.4 of \cite{TRMA}, on the largest index for given $n$ alone, fails for all
+$n\ge9$ that are divisible by $3$ \cite[Section 3]{HHMRD}, and stated the question for given $n$ and $m$ again as a
+conjecture. It is also called a conjecture in \cite{PHOEG}.
+
+Hauweele and others determined the largest index for given $n$ and given diameter and for given $n$ alone, with all
+extremal graphs. Asymptotic bounds for these two questions were found before by Morgan, Mukwembi and Swart \cite{MMS}.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj:main} is true. Moreover, if $D=3$ and $k<n-4$, then no graph other than $E_{n,D,k}$ attains the
+maximum. The maximum is
+\[
+  \xi(E_{n,D,k})=2Dm-2\lfloor D^2/4\rfloor-(n-D-1)-k\bigl(n-D+1+\min(2,D-2)\bigr).
+\]
+\end{theorem}
+
+So $E_{n,D,k}$ is the only extremal graph for every $m<\binom{n-1}2$. For $m=\binom{n-1}2$ the extremal graphs are the
+graphs $F_{n,i}$ with $0\le i\le n-4$. In $F_{n,i}$ the vertices $u_0$ and $u_3$ have the degrees $i+1$ and $n-3-i$, and
+all other vertices have degree $n-2$. So $F_{n,i}$ and $F_{n,i'}$ are isomorphic if and only if $i'=i$ or $i'=n-4-i$, and
+there are exactly $\lfloor n/2\rfloor-1$ extremal graphs.
+
+For $m>\binom{n-1}2$ the question is easy. Then the diameter is at most $2$ by \eqref{eq:M} below, so
+$\xi(G)=4m-(n-1)t$, where $t$ is the number of vertices of degree $n-1$. These are the isolated vertices of the
+complement of $G$, which has $c=\binom n2-m$ edges. The least possible number of them is $\max(0,n-2c)$, so the maximum
+is $4m-(n-1)\max(0,n-2c)$.
+
+\subsection{The idea of the proof}
+
+If $G$ has diameter $d$, then $\xi(G)=2dm-L(G)$, where the \emph{loss} $L(G)=\sum_v\deg(v)(d-\ecc(v))$ is not negative.
+A graph of diameter $d<D$ starts with $2(D-d)m$ less than $E_{n,D,k}$ and could make up for this only by a small loss.
+But the vertices of a shortest path $u_0u_1\cdots u_d$ alone contribute at least $2\lfloor d^2/4\rfloor$ to the loss,
+unless some $u_i$ has an eccentricity larger than $\max(i,d-i)$. The main step, Lemma~\ref{lem:units}, says that a
+single such vertex forces more than $n-d-1$ missing edges, compared with the largest number of edges for diameter $d$.
+
+\section{Edges, diameter and loss}\label{sec:edges}
+
+\subsection{The number of edges}
+
+Let $G$ be a connected graph with $n$ vertices, $m$ edges and diameter $d\ge2$. We fix two vertices at distance $d$ and
+a shortest path $P=u_0u_1\cdots u_d$ between them. Let $O$ be the set of the $p=n-d-1$ vertices outside $P$, and for
+$v\in O$ let $\nu(v)$ be the number of neighbors of $v$ on $P$. If $v$ is adjacent to $u_e$ and $u_f$, then
+$|e-f|\le2$, because $P$ is a shortest path. So $\nu(v)\le3$, and if $\nu(v)=3$, then the three neighbors are
+consecutive on $P$. The path has no chords. Hence $m\le M(d)$ with $M(d)=d+3p+\binom p2$, which is a bound of
+Ore \cite{Ore}, and the number $\miss(G)=M(d)-m$ is
+\begin{equation}\label{eq:miss}
+  \miss(G)=\sum_{v\in O}(3-\nu(v))+\bigl|\{\text{pairs of nonadjacent vertices of }O\}\bigr|.
+\end{equation}
+We regard the right side as a number of \emph{units}: a vertex $v\in O$ has $3-\nu(v)$ units, and every nonadjacent pair
+in $O$ is one unit.
+
+Let $b(D)=\binom{n-D+1}2+D-1$. The graph $E_{n,D,k}$ has $D+\binom{n-D-1}2+2(n-D-1)+k=b(D)+k$ edges. We have
+$b(D-1)-b(D)=n-D$, so $b$ is strictly decreasing for $1\le D\le n-1$, and $b(2)=\binom{n-1}2+1$ and $b(n-1)=n-1$. So for
+$n-1\le m\le\binom{n-1}2$ there is exactly one $D$ with $3\le D\le n-1$ and $b(D)\le m<b(D-1)$, and then $k=m-b(D)$
+satisfies $0\le k\le n-D-1$. This is the only pair $(D,k)$ for which $E_{n,D,k}$ has $m$ edges. The inequality
+$m<b(D-1)$ is equivalent to $2(n-D)+1\ge\sqrt{17+8(m-n)}$, and $D$ is the largest integer that satisfies it. This is
+\eqref{eq:Dk}. A calculation gives
+\begin{equation}\label{eq:M}
+  M(d)=b(d-1)-1,\quad\text{in particular}\quad M(d)\le M(3)=\binom{n-1}2\text{ for }d\ge3.
+\end{equation}
+
+\begin{lemma}\label{lem:diameter}
+Let $n-1\le m\le\binom{n-1}2$. Then the diameter $d$ of $G$ satisfies $2\le d\le D$.
+\end{lemma}
+
+\begin{proof}
+A graph of diameter $1$ is complete and has more than $\binom{n-1}2$ edges. So $d\ge2$ and
+$b(D)\le m\le M(d)<b(d-1)$. Since $b$ is decreasing, $d-1<D$.
+\end{proof}
+
+From now on $n-1\le m\le\binom{n-1}2$. We put $q=n-D-1$. Then $0\le k\le q$, and $m=b(D)+k$ reads
+\begin{equation}\label{eq:2m}
+  2m=q^2+3q+2D+2k.
+\end{equation}
+
+\subsection{The loss}
+
+For a graph $G$ of diameter $d$ let $L(G)=\sum_v\deg(v)(d-\ecc(v))$. Then $L(G)\ge0$ and $\xi(G)=2dm-L(G)$.
+
+In $E_{n,D,k}$ we have $\ecc(u_i)=\max(i,D-i)$. The $k$ vertices outside the path that are joined to $u_2$ have
+eccentricity $D-1$ and degree $q+2$, and the other $q-k$ have eccentricity $D$. Moreover, $\deg(u_1)=2+q$,
+$\deg(u_2)=2+k$, and $\deg(u_i)=2$ for $3\le i\le D-1$. Let $a=\min(2,D-2)=D-\ecc(u_2)$. Since
+$\sum_{i=1}^{D-1}\min(i,D-i)=\lfloor D^2/4\rfloor$, we obtain
+\begin{equation}\label{eq:LE}
+  L(E_{n,D,k})=2\lfloor D^2/4\rfloor+q+ka+k(q+2).
+\end{equation}
+This proves the formula for $\xi(E_{n,D,k})$ in Theorem~\ref{thm:main}. If $G$ has diameter $d=D-j$, then
+$\xi(G)<\xi(E_{n,D,k})$ if and only if
+\begin{equation}\label{eq:goal}
+  L(G)>L(E_{n,D,k})-2jm.
+\end{equation}
+
+Let $P$ be a path in $G$ as above. For $1\le i\le d-1$ let $\delta_i=\max(i,d-i)$ and $r_i=\ecc(u_i)-\delta_i$. Then
+$0\le r_i\le d-\delta_i=\min(i,d-i)$. The ends of $P$ have eccentricity $d$, and the other vertices of $P$ have degree
+at least $2$. So
+\begin{equation}\label{eq:LG}
+\begin{split}
+  L(G)&=2\lfloor d^2/4\rfloor-2\sum_{i=1}^{d-1}r_i+X,\\
+  X&=\sum_{i=1}^{d-1}(\deg(u_i)-2)(d-\ecc(u_i))+\sum_{v\in O}\deg(v)(d-\ecc(v))\ge0.
+\end{split}
+\end{equation}
+The eccentricities of adjacent vertices differ by at most $1$. So $r_{i+1}=\ecc(u_{i+1})-(i+1)\le\ecc(u_i)-i=r_i$ for
+$d/2\le i\le d-2$, and in the same way $r_{i-1}\le r_i$ for $2\le i\le d/2$. Hence the largest $r_i$ occurs at an index
+$i$ with $\delta_i=\lceil d/2\rceil$.
+
+\section{Vertices far from an inner vertex of the path}
+
+Let $G$, $P$ and $O$ be as in Section~\ref{sec:edges}.
+
+\begin{lemma}\label{lem:W}
+Let $1\le i\le d-1$ and $r=r_i>0$, and let $w$ be a vertex with $\dist(w,u_i)=\delta_i+r$. We call $\dist(w,v)$ the
+level of a vertex $v$. Then $w\in O$, and there is a set $W\subseteq O$ with $w\in W$ and the following properties.
+\begin{enumerate}
+\item[(a)] $|W|\ge\delta_i+r-1$. In particular $p\ge\delta_i+r-1$.
+\item[(b)] The levels of the vertices of $W$ are $0,1,\dots,\Lambda-1$ for some $\Lambda\ge2\delta_i+r-d$, and only $w$
+has level $0$.
+\item[(c)] If $d\ge3$, then a vertex of $W$ of level $l\le r$ has at most $\max(0,l+2-r)$ neighbors on $P$.
+\item[(d)] If $d\ge3$, then a vertex of $O$ with three neighbors on $P$ is not adjacent to $w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By symmetry we may assume $i\ge d/2$, so $\delta_i=i$. Every vertex of $P$ has distance at most $i$ from $u_i$, so
+$w\in O$. Let $Q$ be a shortest path from $w$ to $u_0$, let $u_s$ be its first vertex on $P$, and let
+$h=\dist(w,u_s)$. Let $Q'$ be a shortest path from $w$ to $u_d$, let $u_t$ be its first vertex on $P$, and let
+$h'=\dist(w,u_t)$. Then
+\[
+  h+s=\dist(w,u_0)\le d,\qquad h'+d-t=\dist(w,u_d)\le d.
+\]
+We have $h\ge i+r-|i-s|$ and $h'\ge i+r-|i-t|$. If $s\ge i$, then $h+s\ge2i+r>d$, and if $t\le i$, then $h'\ge r+t>t$;
+both are impossible. So $s<i<t$ and
+\begin{equation}\label{eq:hh}
+  h\ge r+s,\qquad h'\ge2i+r-t.
+\end{equation}
+
+Let $z$ be the last vertex of $Q'$ before $u_t$ that also lies on $Q$ before $u_s$; possibly $z=w$. It has the same
+level on both paths, so we may replace the piece of $Q'$ from $w$ to $z$ by that of $Q$. After this the parts of $Q$
+before $u_s$ and of $Q'$ before $u_t$ have exactly the piece from $w$ to $z$ in common. Let $W$ be the union of the two
+parts, and let $y$ be the level of $z$. Then $W\subseteq O$ and $|W|=h+h'-y-1$. The walk from $u_s$ along $Q$ to $z$ and
+then along $Q'$ to $u_t$ shows that $(h-y)+(h'-y)\ge t-s$. By \eqref{eq:hh} we have $h+h'\ge2i+2r-(t-s)$. The sum of the
+two inequalities gives $h+h'\ge i+r+y$, and (a) follows. On each of the two paths every level occurs once, so the levels
+of the vertices of $W$ are $0,1,\dots,\max(h,h')-1$. Since $h'\ge2i+r-t\ge2i+r-d$, we obtain (b).
+
+For (c) let $v$ have level $l$ and be adjacent to $u_c$. Then $i+r\le l+1+|c-i|$, so $c\le l+1-r$ or $c\ge2i+r-l-1$,
+where $2i\ge d$. For $l\le r-2$ there is no such $c$. For $l=r-1$ only $c=0$ and $c=d$ are possible, but not both, since
+$d\ge3$. For $l=r$ only $c\in\{0,1,d-1,d\}$ is possible, and $c=d-1$ only if $2i=d$, so not for $d=3$. Among these
+numbers there are no three consecutive ones. So $\nu(v)\le2$.
+
+For (d) let $v\in O$ be adjacent to $u_{e-1},u_e,u_{e+1}$ and to $w$. If $|i-e|\le1$, then
+$\dist(w,u_i)\le2\le\delta_i$. If $i<e-1$, then $\dist(w,u_i)\le2+(e-1-i)\le d-i\le\delta_i$, because $e+1\le d$. If
+$i>e+1$, then $\dist(w,u_i)\le2+(i-e-1)\le i\le\delta_i$, because $e\ge1$. In all cases this contradicts
+$\dist(w,u_i)=\delta_i+r$.
+\end{proof}
+
+\begin{lemma}\label{lem:units}
+In the situation of Lemma~\ref{lem:W} let $d\ge3$. Then $\miss(G)\ge p+1+\beta$, where $\beta=|W|$ if $r\ge2$, and
+$\beta$ is the number of pairs of vertices of $W$ whose levels $l,l'$ satisfy $1\le l\le l'-2$ if $r=1$.
+\end{lemma}
+
+\begin{proof}
+We collect different units on the right side of \eqref{eq:miss}. Every $v\in O$ with $v\ne w$ gives one: if
+$\nu(v)\le2$, then $v$ has a unit, and if $\nu(v)=3$, then the pair $\{v,w\}$ is a unit by Lemma~\ref{lem:W}(d). By
+Lemma~\ref{lem:W}(c), $w$ has at least $\min(3,r+1)\ge2$ units. Together these are $(p-1)+2=p+1$ units.
+
+Vertices whose levels differ by at least $2$ are not adjacent. If $r=1$, then the $\beta$ pairs in the lemma are further
+units, because they do not contain $w$. If $r\ge2$, then every vertex of $W$ gives one more unit: $w$ has three units, and
+a vertex of level $1$ has at least two by Lemma~\ref{lem:W}(c). A vertex $v$ of level $2$ has at least one by
+Lemma~\ref{lem:W}(c), and the pair $\{v,w\}$ is another one. A vertex of level at least $3$ forms a nonadjacent pair with
+a vertex of level $1$ in $W$, which exists by Lemma~\ref{lem:W}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Let $d\ge3$, and let $v\in O$ have three neighbors on $P$ and eccentricity $d$. Then $\miss(G)\ge p+1$.
+\end{lemma}
+
+\begin{proof}
+Let $u_{e-1},u_e,u_{e+1}$ be the neighbors of $v$ on $P$, and let $w$ be a vertex at distance $d$ from $v$. All vertices of
+$P$ have distance at most $d-1$ from $v$, so $w\in O$. If $w$ is adjacent to $u_c$, then $d\le2+\max(0,|c-e|-1)$, and so
+$|c-e|\ge d-1$. Since $1\le e\le d-1$ and $d\ge3$, this holds for at most one $c$ with $0\le c\le d$. So $w$ has at least
+two units. No vertex is adjacent to both $v$ and $w$. So the pair $\{v,w\}$ is a unit, and for each of the $p-2$ other
+vertices $v'$ of $O$ one of the pairs $\{v,v'\}$ and $\{w,v'\}$ is a unit. Together these are $p+1$ units.
+\end{proof}
+
+\section{Graphs of smaller diameter}\label{sec:smaller}
+
+In this section $G$ has diameter $d=D-j$ with $j\ge1$. We prove \eqref{eq:goal}, that is $\xi(G)<\xi(E_{n,D,k})$.
+
+\subsection{The case $D=3$}
+
+Then $d=2$ and $j=1$. By \eqref{eq:LE} and \eqref{eq:2m},
+\[
+  L(E_{n,3,k})-2m=4+q+k(q+3)-(q^2+3q+6+2k)=k(q+1)-q^2-2q-2\le-q-2<0\le L(G).
+\]
+
+\subsection{The case $D\ge4$ and $j\ge2$}
+
+Here $p=q+j$. By \eqref{eq:LE} and \eqref{eq:2m},
+\[
+  L(E_{n,D,k})-2jm=2\lfloor D^2/4\rfloor-2jD-\kappa,\qquad\kappa=jq^2+3jq-q-k(q+4-2j).
+\]
+If $q+4-2j\ge0$, then $k\le q$ gives $\kappa\ge(j-1)q(q+5)\ge q^2+5q$. If $q+4-2j<0$, then $k\ge0$ gives
+$\kappa\ge q(jq+3j-1)\ge q(2q+5)\ge q^2+5q$. We use \eqref{eq:LG} together with $2\lfloor d^2/4\rfloor\ge(d^2-1)/2$ and
+$2\lfloor D^2/4\rfloor\le(d+j)^2/2$. Then \eqref{eq:goal} follows from
+\begin{equation}\label{eq:far}
+  2\sum_{i=1}^{d-1}r_i<jd+\frac{3j^2-1}2+q^2+5q.
+\end{equation}
+By Lemma~\ref{lem:W}(a) and $r_i\le d-\delta_i$ we have $r_i\le\max(0,g-\delta_i)$ with $g=\min(d,p+1)$. If $d$ is even,
+then $\delta_i$ takes the value $d/2$ once and each of the values $d/2+1,\dots,d-1$ twice. If $d$ is odd, then it takes
+each of the values $(d+1)/2,\dots,d-1$ twice. Let $t=g-d/2$. If $t\le0$, then all $r_i$ are $0$ and \eqref{eq:far} holds.
+If $t>0$, then summation gives $\sum r_i\le t^2$ for even $d$ and $\sum r_i\le t^2-\frac14$ for odd $d$. We have
+$t\le d/2$ and $t\le q+j+1-d/2$. If $t\le j$, then $2t^2\le td\le jd$, and \eqref{eq:far} holds. If $t=j+e$ with $e>0$,
+then $d\le2(q+1-e)$ and
+\[
+  2t^2\le td=jd+ed\le jd+2e(q+1-e)\le jd+\tfrac12(q+1)^2,
+\]
+and \eqref{eq:far} holds because $\frac12(q+1)^2\le q^2+5q+\frac12$ and $j\ge2$.
+
+\subsection{The case $D\ge4$ and $j=1$}
+
+Now $d=D-1\ge3$ and $p=q+1$. By \eqref{eq:2m}, $m=d+\binom{p+1}2+k$, so $\miss(G)=2p-k$. We put
+$s=\miss(G)-p-1=q-k\ge0$. By \eqref{eq:LE} and \eqref{eq:2m},
+\[
+  L(E_{n,D,k})-2m=2\lfloor D^2/4\rfloor-2D-(q-k)(q+2)=2\lfloor D^2/4\rfloor-2D-s(p+1).
+\]
+Let $x=\lfloor d/2\rfloor$. For $d=2x$ and for $d=2x+1$ we have $2\lfloor d^2/4\rfloor-2\lfloor D^2/4\rfloor+2D=2x+2$.
+So by \eqref{eq:LG} the inequality \eqref{eq:goal} is equivalent to
+\begin{equation}\label{eq:near}
+  2\sum_{i=1}^{d-1}r_i<2x+2+X+s(p+1).
+\end{equation}
+This is clear if all $r_i$ are $0$. Let $R\ge1$ be the largest $r_i$. Lemma~\ref{lem:units} says that $s\ge\beta$ for
+every $i$ with $r_i>0$.
+
+\emph{Let $R\ge2$.} We put $c=\lceil d/2\rceil$. There is an $i$ with $r_i=R$ and $\delta_i=c$. For this $i$
+Lemmas~\ref{lem:W}(a) and \ref{lem:units} give $s\ge|W|\ge c+R-1$ and $p\ge|W|$, so $s(p+1)\ge(c+R-1)(c+R)$. On the other
+side $r_i\le\min(R,i,d-i)$ for all $i$ and $R\le d/2$, so $\sum r_i\le R(d-1)-R(R-1)=R(d-R)\le R(2c-R)$. Since
+$2x+2\ge2c$, we get
+\[
+  2x+2+s(p+1)-2\sum_{i=1}^{d-1}r_i\ge2c+(c+R-1)(c+R)-2R(2c-R)=(c-R)^2+2R^2+(c-R)>0,
+\]
+and \eqref{eq:near} holds.
+
+\emph{Let $R=1$.} Then $\sum r_i$ is the number $T$ of indices $i$ with $r_i=1$. Among these indices we choose one with
+the largest $\delta=\delta_i$. All of them lie between $d-\delta$ and $\delta$, so $T\le2\delta-d+1$. By
+Lemma~\ref{lem:W}, $p\ge\delta$, and the vertices of $W$ lie on at least $2\delta+1-d$ levels.
+
+If $s\ge1$, then the right side of \eqref{eq:near} is at least $2x+3+\delta$, and the left side is
+$2T\le4\delta-2d+2$. Since $3\delta\le3d-3<2d+2x+1$, \eqref{eq:near} holds.
+
+If $s=0$, then $\beta=0$. So $W$ cannot have vertices on both of the levels $1$ and $3$, and $2\delta+1-d\le3$. For
+$d=2x$ this means that $\delta=x$ and $T\le1$, or $\delta=x+1$ and $T\le3$. For $d=2x+1$ it means that $\delta=x+1$ and
+$T\le2$. If $T\le x$, then \eqref{eq:near} holds. Since $d\ge3$, only two cases with $T>x$ are left: $d=4$ and $T=3$, and
+$d=3$ and $T=2$. In both of them $2T=2x+2$, so \eqref{eq:near} can fail only if $X=0$. We assume $X=0$ and note that
+$s=0$ means $\miss(G)=p+1$.
+
+Let $d=4$ and $T=3$. Then $\ecc(u_2)=3<d$, so $X=0$ gives $\deg(u_2)=2$, and no vertex of $O$ is adjacent to $u_2$. Any
+three consecutive vertices of $P$ include $u_2$. So $\nu(v)\le2$ for all $v\in O$, which gives $p$ units in
+\eqref{eq:miss}. Lemma~\ref{lem:W} with $i=3$ gives a vertex $w$ with $\nu(w)\le1$, which has one more unit, and a set $W$
+with vertices on at least $2\cdot3+1-4=3$ levels, so that $w$ and a vertex of level $2$ in $O$ are one more unit. So
+$\miss(G)\ge p+2$, a contradiction.
+
+Let $d=3$ and $T=2$. There are vertices $w$ and $w'$ with $\dist(w,u_2)=3$ and $\dist(w',u_1)=3$. Both lie in $O$ and
+have at most one neighbor on $P$ by Lemma~\ref{lem:W}(c). If $w\ne w'$, then these two have at least four units, and
+every other $v\in O$ gives one by Lemma~\ref{lem:W}(d), its own or the pair $\{v,w\}$. So $\miss(G)\ge4+(p-2)=p+2$, a
+contradiction. If $w=w'$, then a neighbor $u_c$ of $w$ satisfies $|c-2|\ge2$ and $|c-1|\ge2$, which is impossible for
+$0\le c\le3$. So $w$ has three units, and $\miss(G)\ge3+(p-1)=p+2$, a contradiction.
+
+Hence every graph with diameter less than $D$ has a smaller index than $E_{n,D,k}$.
+
+\section{Graphs of the largest diameter}\label{sec:largest}
+
+Now let $G$ have diameter $d=D$. Then $p=q$, and \eqref{eq:2m} gives $\miss(G)=q-k\le p$. By Lemma~\ref{lem:units} all
+$r_i$ are $0$. So \eqref{eq:LG} becomes $L(G)=2\lfloor D^2/4\rfloor+Y$ with
+\[
+  Y=\sum_{v\in O}\lambda(v)+\sum_{v\in O}\deg(v)(D-\ecc(v)),
+\]
+where $\lambda(v)$ is the sum of $\min(i,D-i)$ over the neighbors $u_i$ of $v$ on $P$. By \eqref{eq:LE} we have to show
+that $Y\ge q+ka+k(q+2)$, where $a=\min(2,D-2)$, and to find the graphs with equality.
+
+\subsection{The inequality}
+
+For $v\in O$ let $\mu(v)=3-\nu(v)$, and let $\eta(v)$ be the number of the other vertices of $O$ that are not adjacent to
+$v$. Let $N$ be the number of nonadjacent pairs in $O$. Then
+\begin{equation}\label{eq:count}
+  \sum_{v\in O}\mu(v)+N=q-k,\qquad\deg(v)=\nu(v)+q-1-\eta(v)=q+2-\mu(v)-\eta(v).
+\end{equation}
+Let $A$ be the set of the $v\in O$ with $\ecc(v)=D$, and let $B=O\setminus A$. Since $\miss(G)\le p$, Lemma~\ref{lem:three}
+gives $\mu(v)\ge1$ for all $v\in A$. So no term on the right side of
+\begin{equation}\label{eq:A}
+  q-k-|A|=\sum_{v\in A}(\mu(v)-1)+\sum_{v\in B}\mu(v)+N
+\end{equation}
+is negative. Moreover, $\sum_{v\in B}\eta(v)\le2N$, because a nonadjacent pair has at most two vertices in $B$.
+
+We have $\lambda(v)\ge a+1-a\mu(v)$ for every $v\in O$. For $\nu(v)=3$ the neighbors $u_{e-1},u_e,u_{e+1}$ give
+$\lambda(v)=0+1+a$ if $e=1$ or $e=D-1$, and otherwise $D\ge4$ and $\lambda(v)\ge1+2+1>a+1$. For $\nu(v)=2$ at least one
+of the neighbors is not an end of $P$, so $\lambda(v)\ge1$. For $\nu(v)\le1$ the right side is at most $1-a\le0$. For
+$v\in B$ we have $D-\ecc(v)\ge1$. So by \eqref{eq:count}
+\[
+  Y\ge(a+1)q-a\sum_{v\in O}\mu(v)+\sum_{v\in B}(q+2-\mu(v)-\eta(v)).
+\]
+We subtract $q+ka+k(q+2)$ and use $|B|=q-|A|$, $\sum_{v\in O}\mu(v)=q-k-N$ and then \eqref{eq:A}. This gives
+\begin{align*}
+  Y-q-ka-k(q+2)&\ge aN+(q-k-|A|)(q+2)-\sum_{v\in B}(\mu(v)+\eta(v))\\
+  &\ge(q+2)\sum_{v\in A}(\mu(v)-1)+(q+1)\sum_{v\in B}\mu(v)+(q+a)N\ge0.
+\end{align*}
+This proves $\xi(G)\le\xi(E_{n,D,k})$.
+
+\subsection{Equality}
+
+Suppose that $\xi(G)=\xi(E_{n,D,k})$. Then $\mu(v)=1$ on $A$, $\mu(v)=0$ on $B$, $N=0$, and $\lambda(v)=a+1-a\mu(v)$ on
+$O$. So $O$ is a complete graph, and by \eqref{eq:A} we have $|A|=q-k$ and $|B|=k$.
+
+Every $v\in B$ has three neighbors on $P$ and $\lambda(v)=a+1$, so they are $u_0,u_1,u_2$ or $u_{D-2},u_{D-1},u_D$. Every
+$v\in A$ has two neighbors on $P$ and $\lambda(v)=1$, so one of them is an end of $P$ and the other one is $u_1$ or
+$u_{D-1}$. For $D\ge4$ they are $u_0,u_1$ or $u_{D-1},u_D$, because their indices differ by at most $2$. The same is true
+for $D=3$, because if they were $u_0,u_2$ or $u_1,u_3$, then every vertex would have distance at most $2$ from $v$, but
+$\ecc(v)=3$.
+
+Suppose first that $O$ contains a vertex that is adjacent to $u_0$ and another one that is adjacent to $u_D$. These two
+are adjacent, so $D=3$. Then a vertex of $A$ would have distance at most $2$ from every vertex. So $A$ is empty,
+$k=q=n-4$, and $G$ is $F_{n,i}$ for some $i$ with $1\le i\le n-5$. Otherwise we may assume by symmetry that all vertices
+of $O$ are adjacent to $u_0$ and $u_1$, and those in $B$ also to $u_2$. Then $G$ is $E_{n,D,k}$.
+
+It remains to show that the graphs $F_{n,i}$ attain the maximum. They have as many edges as $F_{n,n-4}=E_{n,3,n-4}$. The
+vertices $u_0$ and $u_3$ of $F_{n,i}$ are not adjacent and have no common neighbor, so they have eccentricity $3$, and
+the diameter is $3$. The other $n-2$ vertices have eccentricity $2$ and degree $n-2$. So $L(F_{n,i})=(n-2)^2$ does not
+depend on $i$, and $\xi(F_{n,i})=\xi(E_{n,3,n-4})$. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Programs}\label{sec:programs}
+
+The proof does not use a computer. The ancillary files contain two Python programs that share no code. Each of them needs
+less than a minute.
+
+The program \file{verify.py} makes all connected graphs with at most $8$ vertices and computes their indices from the
+definition. For every $m$ it compares the largest index and the complete list of extremal graphs with
+Theorem~\ref{thm:main}, and for $m>\binom{n-1}2$ it checks the value given after the theorem. An option adds the graphs
+with $9$ vertices. For $n\le30$ it also checks the formulas for the numbers of edges, the diameters and the indices of all
+graphs $E_{n,D,k}$ and $F_{n,i}$.
+
+The program \file{second\_check.py} goes through all sets of edges on $4$, $5$ and $6$ labelled vertices and compares the
+maximum and the number of labelled graphs that attain it with the theorem. On about $12000$ graphs with $5$ to $16$ vertices it
+checks every step of the proof, with the set $W$ of Lemma~\ref{lem:W} built as in the proof. Finally it computes from the
+theorem the largest index for given $n$ alone. This agrees with \cite[Section 3]{HHMRD} for $n\le200$, if for $n=5$ one
+takes the value $28$ from Theorem 3 there and not the entry $30$ of Table 1.
+
+\section{Questions}
+
+For a given diameter $d<D$ the proof shows only that the index is smaller than $\xi(E_{n,D,k})$. We do not know the
+largest index for given $n$, $m$ and $d$.
+
+The index is also the sum of $\ecc(u)+\ecc(v)$ over all edges $uv$. Does $E_{n,D,k}$ also have the largest sum of the
+products $\ecc(u)\ecc(v)$, the second Zagreb eccentricity index, for given $n$ and $m$? The program \file{verify.py} finds
+that this is so for $n\le8$.
+
+\section*{Acknowledgments}
+
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{HHMRD}
+P. Hauweele, A. Hertz, H. M\'elot, B. Ries and G. Devillez, Maximum eccentric connectivity index for graphs with given
+diameter, \emph{Discrete Appl. Math.} \textbf{268} (2019), 102-111.
+\href{https://arxiv.org/abs/1808.10203}{arXiv:1808.10203}.
+
+\bibitem{MMS}
+M. J. Morgan, S. Mukwembi and H. C. Swart, On the eccentric connectivity index of a graph, \emph{Discrete Math.}
+\textbf{311} (2011), 1229-1234.
+
+\bibitem{Ore}
+O. Ore, Diameters in graphs, \emph{J. Combin. Theory} \textbf{5} (1968), 75-81.
+
+\bibitem{PHOEG}
+S. Bonte, G. Devillez, V. Dusollier and H. M\'elot, PHOEG: an online tool for discovery and education in extremal graph
+theory, preprint, March 2026. \href{https://arxiv.org/abs/2603.27242}{arXiv:2603.27242}.
+
+\bibitem{SGM}
+V. Sharma, R. Goswami and A. K. Madan, Eccentric connectivity index: a novel highly discriminating topological descriptor
+for structure-property and structure-activity studies, \emph{J. Chem. Inf. Comput. Sci.} \textbf{37} (1997), 273-282.
+
+\bibitem{TRMA}
+M. Tavakoli, F. Rahbarnia, M. Mirzavaziri and A. R. Ashrafi, Complete solution to a conjecture of Zhang-Liu-Zhou,
+\emph{Trans. Comb.} \textbf{3} (2014), no. 4, 55-58.
+\href{https://toc.ui.ac.ir/article_5986.html}{doi:10.22108/toc.2014.5986}.
+
+\bibitem{ZLZ}
+J. Zhang, Z. Liu and B. Zhou, On the maximal eccentric connectivity indices of graphs, \emph{Appl. Math. J. Chinese
+Univ.} \textbf{29} (2014), 374-378.
+\href{https://doi.org/10.1007/s11766-014-3023-7}{doi:10.1007/s11766-014-3023-7}.
+
+\end{thebibliography}
+
+\end{document}
