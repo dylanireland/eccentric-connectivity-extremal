@@ -74,7 +74,7 @@ The second program shares no code with the first one and also takes a few second
     python3 second_check.py
 
 It counts in another way, follows every step of the proof on about 12000 networks with up to 16 points, and
-compares the theorem with results from the literature. Both programs run on GitHub after every change. They
+compares the theorem with results from the literature. They
 cover only small cases. That the theorem holds for all n and m rests on the proof, which does not use them.
 
 ## Earlier work
