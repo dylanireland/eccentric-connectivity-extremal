@@ -79,12 +79,15 @@ cover only small cases. That the theorem holds for all n and m rests on the proo
 
 ## Earlier work
 
-- J. Zhang, Z. Liu and B. Zhou [1] settled the case n <= m <= n + 4 and stated the conjecture.
+- J. Zhang, Z. Liu and B. Zhou [1] settled the case n <= m <= n + 4, for m >= n + 2 only from some n on, and stated the
+  conjecture. M. Tavakoli, F. Rahbarnia and A. R. Ashrafi [6] stated the largest index for m = n + 2 and m = n + 3
+  for all n >= 6.
 - P. Hauweele and others [2] found the largest index for given n and given largest distance, and for given n
   alone. They stated the conjecture again, with the list of the other networks that reach the same index.
 - M. Tavakoli, F. Rahbarnia, M. Mirzavaziri and A. R. Ashrafi [4] announced a proof in 2014. It
   consists of two observations about the network E(n, D, k) and does not estimate the index of any other
-  network. The question was stated again as a conjecture in [2] and [5].
+  network. The question was stated again as a conjecture in [2], and [5] still treats the statement of 2014 as
+  a conjecture, except for its uniqueness part.
 - S. Bonte, G. Devillez, V. Dusollier and H. Mélot [5] show the example with 7 points and 15 connections in
   which two networks have the largest index.
 
@@ -113,6 +116,9 @@ finds that this is so for n up to 8.
    55-58.
 5. S. Bonte, G. Devillez, V. Dusollier and H. Mélot, [PHOEG: an online tool for discovery and education in
    extremal graph theory](https://arxiv.org/abs/2603.27242), preprint, March 2026. Section 4.2.
+6. M. Tavakoli, F. Rahbarnia and A. R. Ashrafi, [Tricyclic and tetracyclic graphs with maximum and minimum
+   eccentric connectivity](https://doi.org/10.7508/ijmsi.2016.01.012), *Iranian Journal of Mathematical
+   Sciences and Informatics* 11 (2016), no. 1, 137-143.
 
 The paper has the full list of references.
 
